@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enquire about plastic water tanks for construction sites, or introduce your factory and supply capabilities to TankBridge.">
+<title>TankBridge | Water Tank Enquiries</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/mark.svg">
+<script defer src="/config.js"></script><script defer src="/app.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="shell nav">
+<a class="brand" href="#top"><img src="/mark.svg" width="33" height="33" alt="">TankBridge</a>
+<nav aria-label="Main navigation"><a href="#process">How it works</a><a class="nav-cta" href="#enquire" data-kind="factory">Become a supplier <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main">
+<section class="hero shell">
+<div class="hero-copy"><p class="eyebrow"><span></span> CONSTRUCTION WATER STORAGE</p>
+<h1>Water tanks<br>for your jobsite.</h1>
+<p class="lead">Source plastic water tanks for your next project, or introduce your factory to TankBridge. Tell us what you need or what you make.</p>
+<div class="actions"><a class="button primary" href="#enquire" data-kind="buyer">Request a quote <span aria-hidden="true">↗</span></a><a class="button ghost" href="#enquire" data-kind="factory">I supply tanks <span aria-hidden="true">→</span></a></div>
+</div>
+<div class="hero-graphic"><div class="drawing-label"><span>PRODUCT CATEGORY</span><span>01 / STORAGE</span></div><img src="/tank.svg" width="580" height="440" alt="Technical illustration of an upright, ribbed plastic water tank with a lid and outlet"><div class="drawing-caption"><span>VERTICAL POLYETHYLENE TANK</span><span>ILLUSTRATION · NOT TO SCALE</span></div></div>
+</section>
+<section class="process" id="process"><div class="shell"><p class="eyebrow"><span></span> HOW IT WORKS</p><h2>Start with the details.</h2><div class="steps">
+<article><span>01 / REQUIREMENT</span><h3>Tell us what you need</h3><p>Share tank capacity, quantity, the site location and target delivery date.</p></article>
+<article><span>02 / SUPPLY</span><h3>Tell us what you make</h3><p>Factories can share available capacities, dispatch locations and lead times.</p></article>
+<article><span>03 / FOLLOW-UP</span><h3>Confirm before you commit</h3><p>Availability, specifications, pricing and delivery are confirmed separately for each enquiry.</p></article>
+</div></div></section>
+<section class="enquiry shell" id="enquire">
+<div><p class="eyebrow"><span></span> GET IN TOUCH</p><h2>Send an enquiry.</h2><p class="lead">For contractors, project teams and tank manufacturers. This is an enquiry, not an order or a supplier agreement.</p></div>
+<div class="form-card">
+<form id="lead-form" method="post">
+<fieldset class="switch"><legend class="sr">Enquiry type</legend><label><input type="radio" name="kind" value="buyer" checked><span>I need tanks</span></label><label><input type="radio" name="kind" value="factory"><span>I supply tanks</span></label></fieldset>
+<div class="fields">
+<label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
+<label><span id="company-label">Company / project</span><input name="company" autocomplete="organization" maxlength="150" required></label>
+<label>Phone <input name="phone" type="tel" autocomplete="tel" maxlength="20" required></label>
+<label>Email <small>Optional</small><input name="email" type="email" autocomplete="email" maxlength="160"></label>
+<label class="full"><span id="city-label">Site city / PIN code</span><input name="city" autocomplete="address-level2" maxlength="120" required></label>
+<label class="full"><span id="specs-label">Tank capacity / specification</span><input name="specs" maxlength="200" placeholder="e.g. 5,000 L, vertical" required></label>
+<label id="quantity-field">Quantity <input name="quantity" type="number" min="1" max="10000" value="1" required></label>
+<label id="date-field">Needed by <small>Optional</small><input name="needed_by" type="date"></label>
+<label class="full">Additional details <small>Optional</small><textarea name="notes" maxlength="1200" rows="3" placeholder="Site access, requested standards or anything else we should know"></textarea></label>
+</div>
+<div class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="notice">We use your contact details to review and respond to this enquiry. Don’t include sensitive documents or payment information.</p>
+<noscript><p class="notice">Enable JavaScript to send this enquiry.</p></noscript>
+<button type="submit" class="button primary" disabled>Send enquiry <span aria-hidden="true">↗</span></button>
+<p id="form-status" role="status" aria-live="polite" hidden></p>
+</form>
+</div>
+</section>
+</main>
+<footer><div class="shell footer"><a class="brand" href="#top"><img src="/mark.svg" width="28" height="28" alt="">TankBridge</a><span>Water tank enquiries for construction and manufacturing.</span><a href="#enquire">Contact <span aria-hidden="true">↗</span></a></div></footer>
+</body></html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="440" viewBox="0 0 580 440" fill="none">
+<defs>
+ <pattern id="g" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" stroke="#83978a" opacity=".25" stroke-width="1"/></pattern>
+ <linearGradient id="wall"><stop stop-color="#234d42"/><stop offset=".34" stop-color="#5b8575"/><stop offset=".67" stop-color="#487467"/><stop offset="1" stop-color="#1b3b36"/></linearGradient>
+ <linearGradient id="top" x1="156" y1="112" x2="380" y2="228" gradientUnits="userSpaceOnUse"><stop stop-color="#7b9d8b"/><stop offset="1" stop-color="#284f44"/></linearGradient>
+ <linearGradient id="lid"><stop stop-color="#243e38"/><stop offset=".47" stop-color="#4f7063"/><stop offset="1" stop-color="#182e29"/></linearGradient>
+</defs>
+<rect width="580" height="440" fill="url(#g)"/>
+<path d="M53 49H527V390H53zM53 65v-16h16m442 0h16v16M53 374v16h16m442 0h16v-16" stroke="#7c9489" stroke-opacity=".55" stroke-dasharray="4 6"/>
+<ellipse cx="290" cy="370" rx="151" ry="22" fill="#1d3f34" opacity=".12"/>
+<path d="M154 173h272v159c0 27-61 49-136 49s-136-22-136-49z" fill="url(#wall)" stroke="#173b31" stroke-width="2"/>
+<path d="M154 174c0-27 61-61 136-61s136 34 136 61c0 25-61 45-136 45s-136-20-136-45Z" fill="url(#top)" stroke="#173b31" stroke-width="2"/>
+<path d="M154 203c0 23 61 44 136 44s136-21 136-44m-272 24c0 24 61 45 136 45s136-21 136-45m-272 24c0 25 61 46 136 46s136-21 136-46m-272 24c0 25 61 46 136 46s136-21 136-46m-272 25c0 25 61 45 136 45s136-20 136-45m-272 23c0 26 61 46 136 46s136-20 136-46" stroke="#1a4237" stroke-width="4" opacity=".72"/>
+<path d="M155 201c0 23 61 43 135 43s135-20 135-43m-270 24c0 24 61 44 135 44s135-20 135-44m-270 24c0 24 61 44 135 44s135-20 135-44m-270 24c0 24 61 44 135 44s135-20 135-44m-270 24c0 25 61 45 135 45s135-20 135-45m-270 24c0 25 61 45 135 45s135-20 135-45" stroke="#87a999" stroke-width="1.5" opacity=".68"/>
+<path d="M177 175c25-22 71-38 113-38 53 0 100 18 117 39M187 187c34 15 67 21 113 20" stroke="#aec2b1" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M248 119h84v24c0 8-19 14-42 14s-42-6-42-14z" fill="url(#lid)" stroke="#18352d" stroke-width="1.7"/>
+<ellipse cx="290" cy="119" rx="42" ry="13" fill="#688779" stroke="#18352d" stroke-width="1.7"/><ellipse cx="290" cy="119" rx="32" ry="8" stroke="#a2b2a7" stroke-opacity=".55"/>
+<path d="M254 126v19m7-16v19m8-16v19m9-18v20m10-20v21m10-20v20m10-21v19m9-21v19m8-21v18" stroke="#779687" stroke-opacity=".45"/>
+<path d="m393 331 15-5 10 6v12l-14 6-11-5z" fill="#355447" stroke="#183a30" stroke-width="1.5"/><ellipse cx="411" cy="338" rx="7" ry="5" fill="#213b33"/>
+<g stroke="#567368" stroke-width="1"><path d="M330 113l42-39h80M153 241l-35-18H72m347 116 32-10h55"/><circle cx="330" cy="113" r="3" fill="#e3ebe0"/><circle cx="153" cy="241" r="3" fill="#e3ebe0"/><circle cx="419" cy="339" r="3" fill="#e3ebe0"/></g>
+<g fill="#456358" font-family="monospace" font-size="10" letter-spacing="1"><text x="375" y="66">TOP LID</text><text x="73" y="214">RIBBED BODY</text><text x="453" y="321">OUTLET</text></g>
+</svg>

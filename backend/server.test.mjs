@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import net from 'node:net';
+
+test('buyers and factories can submit; only the owner can see saved enquiries',async t=>{
+  const socket=net.createServer().listen(0,'127.0.0.1');
+  await new Promise(resolve=>socket.once('listening',resolve));
+  const port=socket.address().port;
+  await new Promise(resolve=>socket.close(resolve));
+  const key='test-key-do-not-use-in-production';
+  const child=spawn(process.execPath,['server.mjs'],{env:{...process.env,NODE_ENV:'test',RENDER:'',ADMIN_TOKEN:key,DATABASE_URL:'',SQLITE_FILE:':memory:',PORT:String(port),FRONTEND_ORIGIN:'http://localhost:8080'}});
+  t.after(()=>child.kill());
+  const root='http://127.0.0.1:'+port;
+  let healthy=false;
+  for(let i=0;i<100;i++){try{healthy=(await fetch(root+'/health')).ok;if(healthy)break;}catch{}await new Promise(r=>setTimeout(r,40));}
+  assert.equal(healthy,true);
+  const body={name:'Synthetic Tester',company:'Test Company',city:'Bathinda 151001',phone:'9999999999',specs:'5000 L'};
+  const submit=(data,origin='http://localhost:8080')=>fetch(root+'/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify(data)});
+  const buyer=await submit({...body,kind:'buyer',quantity:'3'});
+  assert.equal(buyer.status,201);
+  assert.equal(buyer.headers.get('access-control-allow-origin'),'http://localhost:8080');
+  assert.match((await buyer.json()).reference,/^[a-f0-9-]{36}$/);
+  assert.equal((await submit({...body,kind:'factory'})).status,201);
+  assert.equal((await submit({...body,kind:'buyer',quantity:'0'})).status,400);
+  assert.equal((await submit({...body,kind:'buyer',quantity:'3',needed_by:'2020-02-31'})).status,400);
+  assert.equal((await submit({...body,kind:'factory',website:'spam'})).status,400);
+  assert.equal((await submit({...body,kind:'factory'},'https://untrusted.example')).status,403);
+  const pre=await fetch(root+'/api/enquiries',{method:'OPTIONS',headers:{Origin:'http://localhost:8080','Access-Control-Request-Method':'POST'}});
+  assert.equal(pre.status,204);
+  assert.equal((await fetch(root+'/api/admin/leads')).status,401);
+  assert.equal((await fetch(root+'/api/admin/leads',{headers:{Authorization:'Bearer wrong'}})).status,401);
+  const inbox=await fetch(root+'/api/admin/leads',{headers:{Authorization:'Bearer '+key}});
+  assert.equal(inbox.status,200);
+  assert.equal(inbox.headers.get('cache-control'),'no-store');
+  const {leads}=await inbox.json();
+  assert.equal(leads.length,2);
+  assert.deepEqual(leads.map(x=>x.kind).sort(),['buyer','factory']);
+  assert.equal(leads.find(x=>x.kind==='buyer').quantity,3);
+  assert.equal(leads.find(x=>x.kind==='factory').quantity,null);
+});
