@@ -1,3 +1,5 @@
+import {fileURLToPath} from 'node:url';
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
 import {mkdir,copyFile,writeFile} from 'node:fs/promises';
 const raw=process.env.TANKBRIDGE_API_URL||'';
 let api='';

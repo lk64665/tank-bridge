@@ -29,3 +29,15 @@ Open http://localhost:8080. The owner inbox is at http://localhost:8080/admin.ht
 No automatic email, delivery guarantees, or payments are included. Review enquiries in the dashboard and reply using the contact details the person voluntarily provided.
 
 For a no-cost, owner-only smoke test, Render can use `render.preview.yaml`. This deployment rejects public submissions and uses a temporary 30-day free database. Do not use it for real enquiries. Use the standard `render.yaml` with durable storage for a public launch.
+
+## Cloudflare launch (Workers + D1)
+
+Cloudflare serves the existing site and API from the same origin. GitHub stays the source of truth. No Vercel or Render plan upgrade is needed for this route.
+
+1. Run `npm ci`, then `npx wrangler login` and verify the intended Cloudflare account with `npx wrangler whoami`.
+2. Create a D1 database named `tankbridge-enquiries` using `npx wrangler d1 create tankbridge-enquiries`. Copy its database ID into `wrangler.jsonc`; the checked-in all-zero ID is for local testing only.
+3. Run `npx wrangler d1 migrations apply DB --remote` and deploy with `npm run cf:deploy`. The first deploy can stay closed to public submissions.
+4. Set a strong, randomly generated `ADMIN_TOKEN` with `npx wrangler secret put ADMIN_TOKEN`. Never commit, share, or paste this key into chat. The owner inbox is at `/admin`.
+5. Verify `/health`, authenticated demo requests for each enquiry type, and the dashboard. Remove any synthetic leads by exact reference. Then change `INTAKE_OPEN` to `"true"` and deploy again. Production intake remains disabled unless the key is configured. Back up real enquiries periodically.
+
+For local testing, run `npm test` (Node 24) or apply the schema with `npx wrangler d1 migrations apply DB --local` and run `npm run cf:dev` using a local-only key in the ignored `.dev.vars` file. Leave the real owner key in Cloudflare only.

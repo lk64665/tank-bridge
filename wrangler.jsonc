@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tankbridge",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "node frontend/build.mjs" },
+  "assets": {
+    "directory": "./frontend/dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/health", "/config.js", "/admin", "/admin.html", "/admin/"]
+  },
+  "vars": { "INTAKE_OPEN": "false" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tankbridge-enquiries", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "cloudflare/migrations" }
+  ],
+  "ratelimits": [
+    { "name": "ENQUIRY_LIMIT", "namespace_id": "604202601", "simple": { "limit": 6, "period": 60 } },
+    { "name": "ADMIN_LIMIT", "namespace_id": "604202602", "simple": { "limit": 15, "period": 60 } }
+  ]
+}

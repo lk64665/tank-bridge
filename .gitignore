@@ -4,3 +4,5 @@ node_modules/
 *.sqlite-*
 .vercel/
 dist/
+.wrangler/
+.dev.vars*
