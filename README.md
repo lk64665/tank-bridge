@@ -27,3 +27,5 @@ Open http://localhost:8080. The owner inbox is at http://localhost:8080/admin.ht
 4. Send one buyer and one supplier enquiry. At `/admin` enter the Render key and verify both arrive. The dashboard lists the latest 100 enquiries.
 
 No automatic email, delivery guarantees, or payments are included. Review enquiries in the dashboard and reply using the contact details the person voluntarily provided.
+
+For a no-cost, owner-only smoke test, Render can use `render.preview.yaml`. This deployment rejects public submissions and uses a temporary 30-day free database. Do not use it for real enquiries. Use the standard `render.yaml` with durable storage for a public launch.

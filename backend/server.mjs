@@ -6,6 +6,7 @@ const columns = 'id,kind,name,company,phone,email,city,specs,quantity,needed_by,
 const config = process.env;
 const origin = config.FRONTEND_ORIGIN || '';
 const admin = config.ADMIN_TOKEN || '';
+const preview = config.INTAKE_MODE === 'preview';
 if ((config.RENDER || config.NODE_ENV === 'production') && (!config.DATABASE_URL || !admin || admin.length < 24 || !origin)) {
   throw Error('Production requires DATABASE_URL, FRONTEND_ORIGIN, and a random ADMIN_TOKEN of at least 24 characters.');
 }
@@ -30,6 +31,7 @@ const store = await (async () => {
   };
 })();
 const digest = x => createHash('sha256').update(x).digest();
+const ownerAuthorized = req => admin && timingSafeEqual(digest(req.headers.authorization || ''),digest('Bearer '+admin));
 const allowed = new Map();
 const rate = key => {
   const now = Date.now();
@@ -81,11 +83,11 @@ const server = http.createServer(async (req,res)=>{
     }
     if (req.method==='GET' && path==='/health') {await store.health();return send(200,{ok:true});}
     if (req.method==='GET' && path==='/api/admin/leads') {
-      const provided = req.headers.authorization || '';
-      if (!admin || !timingSafeEqual(digest(provided),digest('Bearer '+admin))) return send(401,{error:'Invalid dashboard key.'});
+      if (!ownerAuthorized(req)) return send(401,{error:'Invalid dashboard key.'});
       return send(200,{leads:await store.list()});
     }
     if (req.method!=='POST' || path!=='/api/enquiries') return send(404,{error:'Not found.'});
+    if (preview && !ownerAuthorized(req)) return send(403,{error:'Public enquiries are not open yet.'});
     const ip = config.RENDER ? (req.headers['x-forwarded-for'] || '').split(',').at(-1)?.trim() || req.socket.remoteAddress : req.socket.remoteAddress;
     if (!rate(ip)) return send(429,{error:'Too many enquiries. Try again in 10 minutes.'});
     if (!/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')) return send(415,{error:'Expected JSON.'});

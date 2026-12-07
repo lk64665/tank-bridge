@@ -3,21 +3,22 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import net from 'node:net';
 
-test('buyers and factories can submit; only the owner can see saved enquiries',async t=>{
+for (const preview of [false,true]) test('enquiry intake and owner access (preview='+preview+')',async t=>{
   const socket=net.createServer().listen(0,'127.0.0.1');
   await new Promise(resolve=>socket.once('listening',resolve));
   const port=socket.address().port;
   await new Promise(resolve=>socket.close(resolve));
   const key='test-key-do-not-use-in-production';
-  const child=spawn(process.execPath,['server.mjs'],{env:{...process.env,NODE_ENV:'test',RENDER:'',ADMIN_TOKEN:key,DATABASE_URL:'',SQLITE_FILE:':memory:',PORT:String(port),FRONTEND_ORIGIN:'http://localhost:8080'}});
+  const child=spawn(process.execPath,['server.mjs'],{env:{...process.env,NODE_ENV:'test',RENDER:'',INTAKE_MODE:preview?'preview':'',ADMIN_TOKEN:key,DATABASE_URL:'',SQLITE_FILE:':memory:',PORT:String(port),FRONTEND_ORIGIN:'http://localhost:8080'}});
   t.after(()=>child.kill());
   const root='http://127.0.0.1:'+port;
   let healthy=false;
   for(let i=0;i<100;i++){try{healthy=(await fetch(root+'/health')).ok;if(healthy)break;}catch{}await new Promise(r=>setTimeout(r,40));}
   assert.equal(healthy,true);
   const body={name:'Synthetic Tester',company:'Test Company',city:'Bathinda 151001',phone:'9999999999',specs:'5000 L'};
-  const submit=(data,origin='http://localhost:8080')=>fetch(root+'/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify(data)});
-  const buyer=await submit({...body,kind:'buyer',quantity:'3'});
+  const submit=(data,origin='http://localhost:8080',authorized=true)=>fetch(root+'/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,...(authorized?{Authorization:'Bearer '+key}:{})},body:JSON.stringify(data)});
+  if(preview)assert.equal((await submit({...body,kind:'factory'},undefined,false)).status,403);
+  const buyer=await submit({...body,kind:'buyer',quantity:'3'},undefined,preview);
   assert.equal(buyer.status,201);
   assert.equal(buyer.headers.get('access-control-allow-origin'),'http://localhost:8080');
   assert.match((await buyer.json()).reference,/^[a-f0-9-]{36}$/);
