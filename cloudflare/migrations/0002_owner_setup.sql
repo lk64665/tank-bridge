@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS tankbridge_settings (id INTEGER PRIMARY KEY CHECK(id=1), owner_hash TEXT, bootstrap_hash TEXT, expires_at INTEGER); INSERT OR IGNORE INTO tankbridge_settings(id) VALUES (1);

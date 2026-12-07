@@ -11,11 +11,11 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/health", "/config.js", "/admin", "/admin.html", "/admin/"]
+    "run_worker_first": ["/api/*", "/health", "/config.js", "/setup", "/owner-setup.js", "/admin", "/admin.html", "/admin/"]
   },
   "vars": { "INTAKE_OPEN": "false" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "tankbridge-enquiries", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "cloudflare/migrations" }
+    { "binding": "DB", "database_name": "tankbridge-enquiries", "database_id": "068f82dd-ae44-49b9-9872-0db7bf3aa65e", "migrations_dir": "cloudflare/migrations" }
   ],
   "ratelimits": [
     { "name": "ENQUIRY_LIMIT", "namespace_id": "604202601", "simple": { "limit": 6, "period": 60 } },
