@@ -23,7 +23,7 @@ form.addEventListener('submit',async event=>{
   const button=form.querySelector('button');button.disabled=true;
   status.hidden=false;status.className='';status.textContent='Sending your enquiry…';
   try {
-    if(!window.TANKBRIDGE_API)throw Error('Enquiries are not available on this deployment yet. Nothing was sent.');
+    if(!window.TANKBRIDGE_API || !window.TANKBRIDGE_INTAKE_OPEN)throw Error('Enquiries are not available on this deployment yet. Nothing was sent.');
     const request=Object.fromEntries(new FormData(form));
     const response=await fetch(window.TANKBRIDGE_API+'/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:AbortSignal.timeout(65000)});
     const result=await response.json();
@@ -35,7 +35,7 @@ form.addEventListener('submit',async event=>{
   } finally {button.disabled=false;}
 });
 sync('buyer');
-if (window.TANKBRIDGE_API) {
+if (window.TANKBRIDGE_API && window.TANKBRIDGE_INTAKE_OPEN) {
   form.querySelector('button').disabled=false;
 } else {
   status.hidden=false;

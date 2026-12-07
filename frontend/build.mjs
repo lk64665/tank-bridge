@@ -8,4 +8,4 @@ if(raw) {
 }
 await mkdir('dist',{recursive:true});
 for(const file of ['index.html','admin.html','style.css','app.js','admin.js','tank.svg','mark.svg']) await copyFile(file,'dist/'+file);
-await writeFile('dist/config.js','window.TANKBRIDGE_API='+JSON.stringify(api)+';\n');
+await writeFile('dist/config.js','window.TANKBRIDGE_API='+JSON.stringify(api)+';window.TANKBRIDGE_INTAKE_OPEN='+Boolean(api && process.env.TANKBRIDGE_INTAKE_OPEN==='true')+';\n');
